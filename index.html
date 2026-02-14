@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>suar</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #fff1f7, #ffe4ec);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    max-width: 90%;
+    animation: floatIn 1.2s ease-out;
+  }
+
+  .suar {
+    font-size: 90px;
+    animation: bob 3s ease-in-out infinite;
+  }
+
+  .text {
+    font-size: 20px;
+    margin: 18px 0;
+    color: #333;
+    line-height: 1.5;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .buttons {
+    margin-top: 20px;
+  }
+
+  button {
+    font-size: 16px;
+    padding: 12px 18px;
+    margin: 8px;
+    border-radius: 999px;
+    border: none;
+    background: #ff7eb6;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    background: #ff5fa3;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes bob {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .explode {
+    animation: boom 0.8s ease-out forwards;
+  }
+
+  @keyframes boom {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app">
+  <div class="suar">🐷</div>
+  <div class="text">This is a <b>suar</b>.<br>He is really really sad…<br>par kyuu? 🥺</div>
+  <div class="buttons">
+    <button onclick="stepWhy()">why is he sad?</button>
+  </div>
+</div>
+
+<script>
+  const app = document.getElementById("app");
+
+  function stepWhy() {
+    app.innerHTML = `
+      <div class="suar">🐷</div>
+      <div class="text">Hmm 🤔</div>
+      <div class="buttons">
+        <button onclick="wrongReason()">he failed his exams</button>
+        <button onclick="wrongReason()">he became bald</button>
+      </div>
+    `;
+  }
+
+  function wrongReason() {
+    app.innerHTML = `
+      <div class="suar">🐷😭</div>
+      <div class="text">
+        NOOOOO 😭<br>
+        it’s because the suar’s favourite person<br>
+        is not talking to him :(((((
+      </div>
+      <div class="buttons">
+        <button onclick="fixAttempt()">let’s make him normal again?</button>
+      </div>
+    `;
+  }
+
+  function fixAttempt() {
+    app.innerHTML = `
+      <div class="suar">🐷🍨</div>
+      <div class="text">what should we give him?</div>
+      <div class="buttons">
+        <button onclick="stillSad()">ice cream 🍦</button>
+        <button onclick="stillSad()">momos 🥟</button>
+      </div>
+    `;
+  }
+
+  function stillSad() {
+    app.innerHTML = `
+      <div class="suar">🐷💔</div>
+      <div class="text">
+        he is still very very sad…<br>
+        and only wants to talk to<br>
+        his favourite person 🫠
+      </div>
+      <div class="buttons">
+        <button onclick="ask()">pleaseeeeeee talk to me</button>
+      </div>
+    `;
+  }
+
+  function ask() {
+    app.innerHTML = `
+      <div class="suar">🐷🥺</div>
+      <div class="text">what do you say?</div>
+      <div class="buttons">
+        <button onclick="end()">yes</button>
+        <button onclick="end()">yes obviously</button>
+      </div>
+    `;
+  }
+
+  function end() {
+    app.classList.add("explode");
+    app.innerHTML = `
+      <div class="suar">🐷✨</div>
+      <div class="text" style="font-size:22px;">
+        pleaseeeeeeee talk to me<br>
+        <b>shanviiiii mammmmm</b> 🫶
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
